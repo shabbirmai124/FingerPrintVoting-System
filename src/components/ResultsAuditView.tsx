@@ -51,7 +51,7 @@ export function ResultsAuditView({ state, onVerifyChain }: ResultsAuditViewProps
               className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" />
-              Export Official CSV
+              Export Demo CSV
             </a>
           </div>
 
@@ -101,7 +101,7 @@ export function ResultsAuditView({ state, onVerifyChain }: ResultsAuditViewProps
               <div>
                 <h2 className="text-base font-semibold text-slate-900">Ballot Chain Integrity</h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  Verifies SHA-256 ballot chaining and 1:1 parity with SQLite voter flags.
+                  Verifies SHA-256 demo ballot chaining and 1:1 parity with SQLite voter flags. Not independently audited or legally binding.
                 </p>
               </div>
               {state.chain.valid ? (
@@ -145,7 +145,7 @@ export function ResultsAuditView({ state, onVerifyChain }: ResultsAuditViewProps
           <div>
             <h2 className="text-base font-semibold text-slate-900">Biometric Audit Ledger</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Immutable log of dual-pass enrollments, duplicate rejections, and sealed ballots.
+              Prototype event log of simulated enrollments, duplicate rejections, and demo ballots.
             </p>
           </div>
 

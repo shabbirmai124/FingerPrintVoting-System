@@ -1,14 +1,18 @@
 # FingerPrintVoting-System
 
-High-accuracy biometric electronic voting platform built for **PC and Raspberry Pi** using **Python, PyFingerprint, Tkinter, and SQLite**, paired with a synchronized **SQLite-backed Web Election Console**.
+> **Prototype & Educational Disclaimer**
+>
+> FingerPrintVoting-System is an **educational prototype and demonstration project** — **not** a production, audited, or certified voting platform. In the web console, biometric scanning is fully **simulated** using deterministic SHA-256 ridge seeds rather than live fingerprint hardware, and the Python suite targets hobbyist optical sensors (with automatic fallback to a software simulator). Any referenced false acceptance rate (e.g., R307 `< 0.001%`) reflects unverified vendor datasheet specifications, not independently audited election-grade security. **Do not use this software for real-world, municipal, governmental, or legally binding elections.**
+
+Simulated biometric electronic voting **prototype** built for **PC and Raspberry Pi** using **Python, PyFingerprint, Tkinter, and SQLite**, paired with a synchronized **SQLite-backed Web Demo Console**.
 
 ---
 
-## Hardware Architecture (Raspberry Pi + R307 / AS608 Sensor)
+## Hardware Architecture (Optional Raspberry Pi + R307 / AS608 Sensor)
 
 ![Raspberry Pi 4 wired via USB-to-TTL serial adapter to an optical R307 fingerprint sensor module](docs/images/raspberry-pi-r307-hardware.jpg)
 
-The Python engine (`python_voting_system/`) connects directly to **R307**, **AS608**, **ZFM-20**, or **R305** optical/capacitive fingerprint modules over USB-TTL (`/dev/ttyUSB0`, `COM*`) or Raspberry Pi UART (`/dev/ttyAMA0`, `/dev/serial0`) at `57600 bps`, and automatically falls back to a deterministic 512-byte minutiae simulator when physical hardware is not attached.
+The Python engine (`python_voting_system/`) optionally connects to hobbyist **R307**, **AS608**, **ZFM-20**, or **R305** optical/capacitive fingerprint modules over USB-TTL (`/dev/ttyUSB0`, `COM*`) or Raspberry Pi UART (`/dev/ttyAMA0`, `/dev/serial0`) at `57600 bps`, and automatically falls back to a deterministic 512-byte template simulator when physical hardware is not attached.
 
 | Sensor Pin | Raspberry Pi / USB-TTL Target | Purpose |
 | :--- | :--- | :--- |
@@ -21,41 +25,41 @@ The Python engine (`python_voting_system/`) connects directly to **R307**, **AS6
 
 ## Visual Walkthrough & Screen Details
 
-### 1. Overview & Control — Readiness Pipeline & Accuracy Calibration
+### 1. Overview & Control — Readiness Pipeline & Threshold Calibration
 
 ![Overview and Control screen showing Election Readiness Pipeline, Candidate Ballot Slate, and Biometric Accuracy Calibration](docs/images/01-overview-control.png)
 
-- **Election Readiness Pipeline**: Tracks all four operational stages (`01 Candidate Slate` → `02 Biometric Voter Roll` → `03 Polling Operations` → `04 Audit & Tally`) with direct navigation shortcuts.
-- **Candidate Ballot Slate**: Registers candidate names, affiliations, and ballot codes (`CRA`, `DIC`, `ICS`) while the machine is in `Setup Mode`.
-- **Biometric Accuracy Calibration**: Provides preset profiles (**Maximum Accuracy Level 5 / Threshold 85**, **High Security Level 4 / Threshold 75**, **Balanced Standard Level 3 / Threshold 65**) alongside fine-grained threshold tuning and a two-step safe database reset guard.
+- **Election Readiness Pipeline**: Tracks all four demo stages (`01 Candidate Slate` → `02 Biometric Voter Roll` → `03 Polling Operations` → `04 Audit & Tally`) with direct navigation shortcuts.
+- **Candidate Ballot Slate**: Registers demo candidate names, affiliations, and ballot codes (`CRA`, `DIC`, `ICS`) while the console is in `Setup Mode`.
+- **Match Threshold Calibration**: Provides configurable threshold presets (**Strict Level 5 / Threshold 85**, **High Level 4 / Threshold 75**, **Balanced Level 3 / Threshold 65**) alongside fine-grained threshold tuning and a two-step database reset guard. Presets govern simulated matching scores in the web demo and do not guarantee real-world biometric accuracy.
 
-### 2. Biometric Enrollment — Dual-Pass Template Fusion & Duplicate Guard
+### 2. Biometric Enrollment — Dual-Pass Template Check & Duplicate Guard
 
 ![Biometric Enrollment screen showing optical sensor canvas, two-pass capture inputs, and searchable Enrolled Biometric Voter Roll](docs/images/02-biometric-enrollment.png)
 
-- **Dual-Pass Verification**: Captures Pass 1, immediately runs a **1:N duplicate check** against every enrolled template to block duplicate fingers across different National IDs, captures Pass 2, and verifies **1:1 template consistency** (`compareCharacteristics()`) before storing the fused template.
-- **Enrolled Biometric Voter Roll**: Displays National ID, full name, sensor flash slot (`#0`, `#1`, `#2`), consistency score (`/200`), SHA-256 salted template hash preview, and live search + status filtering (`All` / `Eligible` / `Voted`).
+- **Dual-Pass Verification**: Captures Pass 1, runs a **1:N duplicate check** against every enrolled simulated template to block duplicate seeds across different IDs, captures Pass 2, and checks **1:1 consistency** (`compareCharacteristics()` in hardware mode) before storing the template.
+- **Enrolled Biometric Voter Roll**: Displays ID, full name, simulated flash slot (`#0`, `#1`, `#2`), consistency score (`/200`), SHA-256 salted template hash preview, and live search + status filtering (`All` / `Eligible` / `Voted`).
 
-### 3. Voting Booth — 1:N + 1:1 Authentication & Secret Ballot Casting
+### 3. Voting Booth — Simulated 1:N Authentication & Demo Ballot Casting
 
 ![Voting Booth screen showing verified green optical fingerprint canvas, Match Confidence bar, and Official Secret Ballot Paper](docs/images/03-voting-booth.png)
 
-- **High-Accuracy Verification**: Executes a 1:N template search across enrolled records, enforces the active confidence threshold (`>= 85` at Security Level 5), and verifies `has_voted = 0` inside an atomic SQLite `BEGIN IMMEDIATE` transaction.
-- **Secret Ballot Privacy**: Once verified, the voter selects one candidate from the **Official Secret Ballot Paper** and receives an anonymous **SHA-256 chained receipt hash** (`ballots` records do **not** store `voter_id`, preserving ballot secrecy while guaranteeing one-person, one-vote).
+- **Threshold-Gated Verification**: Executes a 1:N template search across enrolled records, enforces the active confidence threshold (`>= 85` at Level 5), and verifies `has_voted = 0` inside an atomic SQLite `BEGIN IMMEDIATE` transaction.
+- **Unlinked Demo Ballot Storage**: Once verified, the voter selects one candidate from the **Prototype Ballot Paper** and receives a chained **SHA-256 receipt hash** (`ballots` records do **not** store `voter_id` to demonstrate decoupled tallying; this is a conceptual prototype, not cryptographically verifiable end-to-end voting).
 
-### 4. Results & Audit — Live Tally, Hash-Chain Integrity & Audit Ledger
+### 4. Results & Audit — Live Demo Tally, Hash-Chain Check & Audit Ledger
 
 ![Results and Audit screen showing live candidate tally bars, verified SHA-256 ballot chain, and Biometric Audit Ledger](docs/images/04-results-audit.png)
 
-- **Live Election Results**: Real-time vote counts, share percentages, voter turnout tracking, leading-candidate indicator, and one-click **Official CSV Export** (`/api/export/csv`).
-- **Ballot Chain Integrity**: Independently recomputes every ballot `receipt_hash` from the genesis hash (`0000...`) and confirms 1:1 parity between `ballots` count, `candidates.vote_count` sum, and `voters.has_voted = 1` count.
-- **Biometric Audit Ledger**: Filterable and searchable event log recording enrollments, duplicate biometric rejections, blocked double-vote attempts, and sealed ballots.
+- **Live Demo Results**: Real-time vote counts, share percentages, turnout tracking, leading-candidate indicator, and one-click **Demo CSV Export** (`/api/export/csv`).
+- **Ballot Chain Integrity**: Recomputes every demo ballot `receipt_hash` from the genesis hash (`0000...`) and confirms 1:1 parity between `ballots` count, `candidates.vote_count` sum, and `voters.has_voted = 1` count.
+- **Prototype Audit Ledger**: Filterable and searchable event log recording simulated enrollments, duplicate rejections, blocked double-vote attempts, and demo ballots.
 
-### 5. Python / Pi Suite — Hardware Deployment & Source Explorer
+### 5. Python / Pi Suite — Optional Hardware Reference & Source Explorer
 
 ![Python and Pi Suite screen showing Raspberry Pi hardware station photo, GPIO pinout table, launch commands, and Python source explorer](docs/images/05-python-pi-suite.png)
 
-- Includes the hardware wiring specification, one-click copyable installation/launch commands, and an interactive source explorer to inspect, copy, or download every Python module (`main.py`, `biometric_sensor.py`, `database.py`, `gui_app.py`, `config.py`, `test_voting_system.py`, `requirements.txt`).
+- Includes the reference wiring table, copyable installation/launch commands, and an interactive source explorer to inspect, copy, or download every Python module (`main.py`, `biometric_sensor.py`, `database.py`, `gui_app.py`, `config.py`, `test_voting_system.py`, `requirements.txt`).
 
 ---
 

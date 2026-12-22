@@ -73,7 +73,7 @@ export function BiometricEnrollmentView({
       <section className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-6">
         <h2 className="text-base font-semibold text-slate-900">Dual-Pass Voter Enrollment</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Captures two independent finger scans, verifies 1:1 consistency, and blocks duplicate biometrics.
+          Simulates two independent ridge-seed scans, checks 1:1 consistency, and blocks duplicate seeds in this prototype.
         </p>
 
         <div className="mt-4 flex justify-center rounded-lg border border-slate-200 bg-slate-50 py-4">
@@ -186,7 +186,7 @@ export function BiometricEnrollmentView({
           <div>
             <h2 className="text-base font-semibold text-slate-900">Enrolled Biometric Voter Roll</h2>
             <p className="mt-1 text-sm text-slate-600">
-              SHA-256 salted fingerprint hashes synced with R307 flash slot positions.
+              SHA-256 salted hashes of simulated templates mapped to demo slot positions.
             </p>
           </div>
           <span className="font-mono text-xs text-slate-500 tabular-nums">

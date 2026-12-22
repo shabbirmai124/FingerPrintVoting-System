@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   BarChart3,
   Cpu,
   Fingerprint,
@@ -293,6 +294,9 @@ export default function App() {
           <div className="font-semibold text-slate-800">Active Calibration</div>
           <div className="tabular-nums">Security Level {state.config.securityLevel} of 5</div>
           <div className="tabular-nums">Min Match Score: {state.config.minConfidenceScore}</div>
+          <div className="pt-2 text-[11px] leading-snug text-amber-800 font-medium">
+            Educational prototype · Simulated biometrics only
+          </div>
         </div>
       </aside>
 
@@ -302,7 +306,7 @@ export default function App() {
         <header className="border-b border-slate-200 bg-white">
           <div className="flex items-center justify-between gap-8 px-6 py-4">
             <div className="min-w-0 truncate text-sm font-medium text-slate-600">
-              <span>Election Console</span>
+              <span>Prototype Console</span>
               <span className="mx-2 text-slate-400" aria-hidden="true">
                 /
               </span>
@@ -364,6 +368,17 @@ export default function App() {
         </header>
 
         <main className="flex-1 px-6 py-6 max-w-7xl w-full mx-auto space-y-6">
+          {/* Persistent Prototype Disclaimer */}
+          <div
+            role="note"
+            className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950"
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <p className="leading-relaxed">
+              <strong className="font-semibold">Prototype Disclaimer:</strong> This application is an educational demonstration using simulated SHA-256 fingerprint seeds — not physical biometric hardware or audited voting infrastructure. It is not certified or safe for real-world, municipal, or legally binding elections.
+            </p>
+          </div>
+
           {/* Election Header & KPI Row */}
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">

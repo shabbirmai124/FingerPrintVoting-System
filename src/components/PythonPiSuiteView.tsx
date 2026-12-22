@@ -89,11 +89,11 @@ python3 main.py --gui`;
         <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              PC &amp; Raspberry Pi Deployment (PyFingerprint + Tkinter + SQLite)
+              PC &amp; Raspberry Pi Prototype Suite (PyFingerprint + Tkinter + SQLite)
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              Complete modular Python application in <code className="font-mono text-xs text-slate-800">main.py</code> and{' '}
-              <code className="font-mono text-xs text-slate-800">python_voting_system/</code>. Supports R307, AS608, and ZFM-20 sensors at Security Level 5 with dual-pass enrollment and SQLite WAL atomic transactions.
+              Educational Python prototype in <code className="font-mono text-xs text-slate-800">main.py</code> and{' '}
+              <code className="font-mono text-xs text-slate-800">python_voting_system/</code>. Targets hobbyist R307, AS608, and ZFM-20 sensors with automatic fallback to a deterministic simulator. Not certified or audited for real-world elections.
             </p>
           </div>
 

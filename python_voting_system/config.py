@@ -1,4 +1,4 @@
-"""Centralized configuration, accuracy presets, and hardware specs for the Biometric Voting System."""
+"""Centralized configuration, threshold presets, and hardware specs for the Biometric Voting prototype (educational use only; not certified for real elections)."""
 
 from __future__ import annotations
 
@@ -18,24 +18,24 @@ class AccuracyPreset:
 ACCURACY_PRESETS: Dict[str, AccuracyPreset] = {
     "maximum": AccuracyPreset(
         key="maximum",
-        label="Maximum Accuracy (Level 5 · Threshold 85)",
+        label="Strict Threshold (Level 5 · Threshold 85)",
         security_level=5,
         min_confidence_score=85,
-        description="Strictest False Acceptance Rate (< 0.001%). Recommended for official elections.",
+        description="Strictest sensor threshold setting (vendor R307 datasheet cites FAR < 0.001%; not independently verified). Prototype/educational use only.",
     ),
     "high": AccuracyPreset(
         key="high",
-        label="High Security (Level 4 · Threshold 75)",
+        label="High Threshold (Level 4 · Threshold 75)",
         security_level=4,
         min_confidence_score=75,
-        description="High biometric precision with slightly faster dry-finger acceptance.",
+        description="Elevated match threshold with slightly more permissive dry-finger acceptance for demo testing.",
     ),
     "balanced": AccuracyPreset(
         key="balanced",
         label="Balanced Standard (Level 3 · Threshold 65)",
         security_level=3,
         min_confidence_score=65,
-        description="Standard optical sensor matching for rapid throughput testing.",
+        description="Standard optical sensor matching for rapid prototype throughput testing.",
     ),
 }
 

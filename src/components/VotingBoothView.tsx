@@ -83,7 +83,7 @@ export function VotingBoothView({
       <section className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-6">
         <h2 className="text-base font-semibold text-slate-900">01. Biometric Voter Scanner</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Runs 1:N search against enrolled templates and gates at Security Level {state.config.securityLevel} (threshold {state.config.minConfidenceScore}).
+          Runs a simulated 1:N seed comparison against enrolled demo records at Level {state.config.securityLevel} (threshold {state.config.minConfidenceScore}).
         </p>
 
         <div className="mt-4 flex flex-col items-center rounded-lg border border-slate-200 bg-slate-50 py-3.5 px-4">
@@ -178,7 +178,7 @@ export function VotingBoothView({
 
       {/* Right: Secret Ballot Panel */}
       <section className="lg:col-span-7 rounded-lg border border-slate-200 bg-white p-6">
-        <h2 className="text-base font-semibold text-slate-900">02. Official Secret Ballot Paper</h2>
+        <h2 className="text-base font-semibold text-slate-900">02. Prototype Ballot Paper (Simulated)</h2>
 
         {!isElectionActive ? (
           <div className="mt-4 flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">

@@ -13,9 +13,9 @@ interface OverviewControlViewProps {
 }
 
 const CALIBRATION_PRESETS = [
-  { key: 'maximum', label: 'Maximum Accuracy', level: 5, score: 85 },
-  { key: 'high', label: 'High Security', level: 4, score: 75 },
-  { key: 'balanced', label: 'Balanced Standard', level: 3, score: 65 },
+  { key: 'maximum', label: 'Strict (Lvl 5)', level: 5, score: 85 },
+  { key: 'high', label: 'High (Lvl 4)', level: 4, score: 75 },
+  { key: 'balanced', label: 'Balanced (Lvl 3)', level: 3, score: 65 },
 ];
 
 export function OverviewControlView({
@@ -160,7 +160,7 @@ export function OverviewControlView({
             <div>
               <h2 className="text-base font-semibold text-slate-900">Candidate Ballot Slate</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Register official candidates and ballot codes while in Setup Mode.
+                Register demo candidates and ballot codes while in Setup Mode.
               </p>
             </div>
             <span className="font-mono text-xs text-slate-500 tabular-nums">
@@ -271,9 +271,9 @@ export function OverviewControlView({
         {/* Biometric Accuracy Calibration & Safe Reset */}
         <section className="lg:col-span-5 rounded-lg border border-slate-200 bg-white p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Biometric Accuracy Calibration</h2>
+            <h2 className="text-base font-semibold text-slate-900">Simulated Match Threshold Calibration</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Select a verification profile or tune R307/AS608 hardware thresholds.
+              Adjust demo matching thresholds. Presets mirror R307/AS608 settings for prototyping only and do not guarantee real-world biometric accuracy.
             </p>
 
             <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-md bg-slate-100 p-1">
@@ -326,11 +326,11 @@ export function OverviewControlView({
                   disabled={isElectionActive || loading}
                   className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-700 focus:outline-none disabled:bg-slate-100"
                 >
-                  <option value={5}>Level 5 — Maximum Accuracy (FAR &lt; 0.001%)</option>
-                  <option value={4}>Level 4 — High Security</option>
-                  <option value={3}>Level 3 — Balanced Standard</option>
-                  <option value={2}>Level 2 — Permissive</option>
-                  <option value={1}>Level 1 — Minimal</option>
+                  <option value={5}>Level 5 — Strictest Threshold (Simulated; FAR not certified)</option>
+                  <option value={4}>Level 4 — High Threshold (Simulated)</option>
+                  <option value={3}>Level 3 — Balanced Threshold (Simulated)</option>
+                  <option value={2}>Level 2 — Permissive Threshold (Simulated)</option>
+                  <option value={1}>Level 1 — Minimal Threshold (Simulated)</option>
                 </select>
               </div>
 
@@ -355,7 +355,7 @@ export function OverviewControlView({
                   className="mt-2 w-full accent-blue-700"
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Recommended: 85 or higher for dual-pass template verification.
+                  Demo guidance: 85 or higher for simulated dual-pass matching.
                 </p>
               </div>
 

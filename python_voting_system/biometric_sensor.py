@@ -1,11 +1,13 @@
 """
-High-Accuracy PyFingerprint Sensor Driver & Biometric Matching Engine.
+PyFingerprint Sensor Driver & Simulated Matching Engine (Educational Prototype).
+
+Note: Not audited or certified for real-world or official elections.
 
 Supports:
-- Physical R307 / AS608 / ZFM-20 / R305 optical/capacitive sensors via `pyfingerprint`
-- Security Level 5 hardware calibration (`setSystemParameter(5, 5)`)
-- Dual-pass enrollment with 1:N duplicate detection + 1:1 template cross-verification
-- Deterministic 512-byte minutiae template simulator when no physical sensor is attached
+- Hobbyist R307 / AS608 / ZFM-20 / R305 optical/capacitive sensors via `pyfingerprint`
+- Security Level 5 sensor calibration (`setSystemParameter(5, 5)`)
+- Dual-pass enrollment with 1:N duplicate check + 1:1 template cross-check
+- Deterministic 512-byte template simulator when no physical sensor is attached
 """
 
 from __future__ import annotations
@@ -42,8 +44,8 @@ class BiometricConfig:
     baud_rate: int = 57600
     address: int = 0xFFFFFFFF
     password: int = 0x00000000
-    security_level: int = 5  # 1 (lowest) .. 5 (strictest FAR < 0.001%)
-    min_confidence_score: int = 85  # Recommended >= 85 for high accuracy
+    security_level: int = 5  # 1 (lowest) .. 5 (strictest sensor level; not independently certified)
+    min_confidence_score: int = 85  # Prototype demo threshold (higher = stricter matching)
     scan_timeout_sec: float = 12.0
 
 
