@@ -179,7 +179,7 @@ class FingerprintSensorManager:
             if not sensor.verifyPassword():
                 raise ValueError("Fingerprint sensor password verification failed.")
 
-            # Calibrate sensor to highest accuracy (Security Level 5 & 128-byte packets)
+            # Configure sensor security level & 128-byte packets (not independently certified)
             try:
                 sensor.setSystemParameter(5, self.config.security_level)
                 sensor.setSystemParameter(6, 2)  # Packet length 128 bytes

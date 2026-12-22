@@ -375,7 +375,7 @@ export default function App() {
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <p className="leading-relaxed">
-              <strong className="font-semibold">Prototype Disclaimer:</strong> This application is an educational demonstration using simulated SHA-256 fingerprint seeds — not physical biometric hardware or audited voting infrastructure. It is not certified or safe for real-world, municipal, or legally binding elections.
+              <strong className="font-semibold">Prototype / Educational Demo:</strong> This application uses only synthetic mock voter records and simulated SHA-256 fingerprint seeds — no real voter data, physical biometric hardware, or audited voting infrastructure. It is not certified for real-world or legally binding elections.
             </p>
           </div>
 

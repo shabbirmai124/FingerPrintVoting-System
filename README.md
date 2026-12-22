@@ -1,8 +1,10 @@
 # FingerPrintVoting-System
 
-> **Prototype & Educational Disclaimer**
+> **Prototype / Educational Demo Disclaimer**
 >
-> FingerPrintVoting-System is an **educational prototype and demonstration project** — **not** a production, audited, or certified voting platform. In the web console, biometric scanning is fully **simulated** using deterministic SHA-256 ridge seeds rather than live fingerprint hardware, and the Python suite targets hobbyist optical sensors (with automatic fallback to a software simulator). Any referenced false acceptance rate (e.g., R307 `< 0.001%`) reflects unverified vendor datasheet specifications, not independently audited election-grade security. **Do not use this software for real-world, municipal, governmental, or legally binding elections.**
+> FingerPrintVoting-System is a **Prototype / Educational Demo** — **not** a production, audited, or certified election system. In the web console, biometric scanning is fully **simulated** using deterministic SHA-256 ridge seeds rather than live fingerprint hardware, and the optional Python suite targets hobbyist optical sensors (falling back to a software simulator when detached). Any referenced false acceptance rate (e.g., R307 `< 0.001%`) comes from unverified vendor datasheet specifications rather than documented prototype benchmarks. **Do not use this software for real-world, municipal, governmental, or legally binding elections.**
+>
+> **Synthetic Data Only:** All pre-seeded records in the repository and SQLite demo database (`NID-2026-01`–`03`, fictional candidates, and 512-byte SHA-256-derived ridge seeds) are synthetic mock data. No real voter records or real biometric scans are included or required.
 
 Simulated biometric electronic voting **prototype** built for **PC and Raspberry Pi** using **Python, PyFingerprint, Tkinter, and SQLite**, paired with a synchronized **SQLite-backed Web Demo Console**.
 
@@ -27,7 +29,7 @@ The Python engine (`python_voting_system/`) optionally connects to hobbyist **R3
 
 ### 1. Overview & Control — Readiness Pipeline & Threshold Calibration
 
-![Overview and Control screen showing Election Readiness Pipeline, Candidate Ballot Slate, and Biometric Accuracy Calibration](docs/images/01-overview-control.png)
+![Overview and Control screen showing Election Readiness Pipeline, Candidate Ballot Slate, and Simulated Match Threshold Calibration](docs/images/01-overview-control.png)
 
 - **Election Readiness Pipeline**: Tracks all four demo stages (`01 Candidate Slate` → `02 Biometric Voter Roll` → `03 Polling Operations` → `04 Audit & Tally`) with direct navigation shortcuts.
 - **Candidate Ballot Slate**: Registers demo candidate names, affiliations, and ballot codes (`CRA`, `DIC`, `ICS`) while the console is in `Setup Mode`.
@@ -42,7 +44,7 @@ The Python engine (`python_voting_system/`) optionally connects to hobbyist **R3
 
 ### 3. Voting Booth — Simulated 1:N Authentication & Demo Ballot Casting
 
-![Voting Booth screen showing verified green optical fingerprint canvas, Match Confidence bar, and Official Secret Ballot Paper](docs/images/03-voting-booth.png)
+![Voting Booth screen showing verified green optical fingerprint canvas, Match Confidence bar, and Prototype Ballot Paper](docs/images/03-voting-booth.png)
 
 - **Threshold-Gated Verification**: Executes a 1:N template search across enrolled records, enforces the active confidence threshold (`>= 85` at Level 5), and verifies `has_voted = 0` inside an atomic SQLite `BEGIN IMMEDIATE` transaction.
 - **Unlinked Demo Ballot Storage**: Once verified, the voter selects one candidate from the **Prototype Ballot Paper** and receives a chained **SHA-256 receipt hash** (`ballots` records do **not** store `voter_id` to demonstrate decoupled tallying; this is a conceptual prototype, not cryptographically verifiable end-to-end voting).

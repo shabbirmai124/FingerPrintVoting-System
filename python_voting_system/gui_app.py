@@ -1,5 +1,5 @@
 """
-Tkinter Desktop & Raspberry Pi Touchscreen UI for High-Accuracy Fingerprint Voting.
+Tkinter Desktop & Raspberry Pi Touchscreen UI for Simulated Fingerprint Voting (Educational Prototype).
 
 Features:
 - Voting Booth (1:N + 1:1 biometric verification, confidence meter, secret ballot casting)
@@ -25,7 +25,7 @@ from .database import VotingDatabase
 class FingerprintVotingGUI(tk.Tk):
     def __init__(self, db_path: str = "voting_system.db") -> None:
         super().__init__()
-        self.title("Biometric Fingerprint Voting System — PyFingerprint + SQLite")
+        self.title("Biometric Fingerprint Voting Prototype (Educational Demo) — PyFingerprint + SQLite")
         self.geometry("1160x760")
         self.minsize(980, 680)
         self.configure(bg="#F8FAFC")
